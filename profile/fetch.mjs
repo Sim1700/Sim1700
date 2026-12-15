@@ -22,9 +22,10 @@ async function github(path) {
   return response.json();
 }
 
-const [user, repos] = await Promise.all([
+const [user, repos, events] = await Promise.all([
   github(`users/${username}`),
-  github(`users/${username}/repos?per_page=100&sort=updated`)
+  github(`users/${username}/repos?per_page=100&sort=updated`),
+  github(`users/${username}/events?per_page=100`)
 ]);
 
 const ownedRepos = repos.filter(repo => !repo.fork && !repo.archived);
@@ -66,6 +67,12 @@ const data = {
     forks: ownedRepos.reduce((sum, repo) => sum + repo.forks_count, 0)
   },
   languages,
+  activity: events.map(event => ({
+    type: event.type,
+    repo: event.repo?.name ?? null,
+    createdAt: event.created_at,
+    public: event.public
+  })),
   repositories: ownedRepos
     .sort((a, b) => new Date(b.pushed_at ?? b.updated_at) - new Date(a.pushed_at ?? a.updated_at))
     .slice(0, 8)
