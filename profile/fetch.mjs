@@ -116,7 +116,8 @@ const data = {
     stars: ownedRepos.reduce((sum, repo) => sum + repo.stargazers_count, 0),
     forks: ownedRepos.reduce((sum, repo) => sum + repo.forks_count, 0)
   },
-  languages,\n  contributions: contributionCalendar,
+  languages,
+  contributions: contributionCalendar,
   activity: [...events.map(event => ({
     type: event.type,
     repo: event.repo?.name ?? null,
