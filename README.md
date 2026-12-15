@@ -14,6 +14,8 @@
 
 <p align="center"><img src="profile/cards/projects.svg" alt="Selected projects" width="100%"></p>
 
+<p align="center"><img src="profile/cards/contributions.svg" alt="GitHub contribution calendar" width="100%"></p>
+
 <p align="center"><img src="profile/cards/activity.svg" alt="Recent public GitHub activity" width="100%"></p>
 
 <p align="center"><img src="profile/cards/links.svg" alt="Links" width="100%"></p>
