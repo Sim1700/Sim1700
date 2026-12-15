@@ -1,0 +1,86 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const config = JSON.parse(await readFile(resolve(root, "profile/config.json"), "utf8"));
+const data = JSON.parse(await readFile(resolve(root, "profile/data/github.json"), "utf8"));
+const out = resolve(root, "profile/cards");
+await mkdir(out, { recursive: true });
+
+const esc = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
+const p = config.palette;
+const font = "JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace";
+const baseStyle = `
+  <style>
+    text{font-family:${font};fill:${p.text}}
+    .muted{fill:${p.muted}} .cyan{fill:${p.cyan}} .purple{fill:${p.purple}} .lime{fill:${p.lime}}
+    .label{font-size:11px;letter-spacing:2px;fill:${p.muted}}
+    .value{font-size:25px;font-weight:700}
+    .panel{fill:${p.surface};stroke:#253653;stroke-width:1}
+    .glow{filter:drop-shadow(0 0 7px ${p.cyan}66)}
+    @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+    @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    @media(prefers-color-scheme:light){.panel{fill:#F4F7FF;stroke:#C9D5E8}text{fill:#10172B}.muted,.label{fill:#52647D}}
+  </style>`;
+const svg = (width, height, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">${baseStyle}<rect width="100%" height="100%" rx="18" class="panel"/>${body}</svg>`;
+const save = async (name, content) => writeFile(resolve(out, name), content + "\n");
+
+const header = svg(920, 190, `
+  <defs><linearGradient id="line" x1="0" x2="1"><stop stop-color="${p.cyan}"/><stop offset=".55" stop-color="${p.purple}"/><stop offset="1" stop-color="${p.lime}"/></linearGradient></defs>
+  <rect x="0" y="0" width="920" height="5" rx="3" fill="url(#line)"/>
+  <g opacity=".18" fill="${p.cyan}">${Array.from({length:42},(_,i)=>`<rect x="${610+(i%7)*42}" y="${18+Math.floor(i/7)*25}" width="5" height="5" rx="1"/>`).join("")}</g>
+  <text x="34" y="49" class="label">GITHUB PROFILE // SYSTEM ONLINE</text>
+  <text x="30" y="116" font-size="64" font-weight="800" letter-spacing="-3" class="glow">SIM<tspan class="cyan">_</tspan></text>
+  <text x="35" y="150" font-size="14" class="muted">${esc(config.tagline)}</text>
+  <text x="884" y="45" text-anchor="end" font-size="12" class="lime">● AVAILABLE TO BUILD</text>
+  <text x="884" y="165" text-anchor="end" font-size="12" class="muted">${esc(config.location)}  /  @${esc(config.username)}</text>
+`);
+await save("header.svg", header);
+
+const stats = svg(920, 190, `
+  <text x="28" y="34" class="label">01 / GITHUB TELEMETRY</text>
+  ${[
+    ["REPOSITORIES",data.totals.repositories,p.cyan],
+    ["STARS",data.totals.stars,p.purple],
+    ["FORKS",data.totals.forks,p.lime],
+    ["FOLLOWERS",data.user.followers,p.cyan]
+  ].map(([label,value,color],i)=>`<g transform="translate(${28+i*224},58)"><rect width="200" height="102" rx="12" fill="${color}" opacity=".09"/><text x="18" y="29" class="label">${label}</text><text x="18" y="72" class="value" fill="${color}">${Number(value).toLocaleString("en-US")}</text><rect x="18" y="85" width="164" height="2" rx="1" fill="${color}" opacity=".65"/></g>`).join("")}
+  <text x="890" y="179" text-anchor="end" font-size="9" class="muted">LIVE PUBLIC GITHUB DATA · UPDATED ${esc(new Date(data.fetchedAt).toISOString().slice(0,10))}</text>
+`);
+await save("stats.svg", stats);
+
+const maxBytes = Math.max(1, ...data.languages.map(x => x.bytes));
+const languageRows = data.languages.length ? data.languages : [{name:"No public language data yet",bytes:1}];
+const languages = svg(920, 240, `
+  <text x="28" y="34" class="label">02 / LANGUAGE DISTRIBUTION</text>
+  ${languageRows.map((item,i)=>{const y=68+i*27;const pct=Math.round(item.bytes/maxBytes*100);const colors=[p.cyan,p.purple,p.lime,"#5F8CFF","#FF72C6","#FFC857"];return `<text x="30" y="${y}" font-size="12">${esc(item.name)}</text><rect x="260" y="${y-11}" width="560" height="10" rx="5" fill="#26354D"/><rect x="260" y="${y-11}" width="${Math.max(3,560*item.bytes/maxBytes)}" height="10" rx="5" fill="${colors[i%colors.length]}"><animate attributeName="width" from="0" to="${Math.max(3,560*item.bytes/maxBytes)}" dur="1.1s" fill="freeze"/></rect><text x="875" y="${y}" text-anchor="end" font-size="11" class="muted">${pct}%</text>`}).join("")}
+  <text x="890" y="222" text-anchor="end" font-size="9" class="muted">BASED ON PUBLIC REPOSITORY LANGUAGE BYTES</text>
+`);
+await save("languages.svg", languages);
+
+const projectCards = config.projects.map((project,i)=>{
+  const x=28+(i%2)*442, y=58+Math.floor(i/2)*148;
+  const color=p[project.accent] ?? p.cyan;
+  const link=project.url ? `<a href="${esc(project.url)}"><text x="18" y="112" font-size="11" class="cyan">OPEN PROJECT ↗</text></a>` : `<text x="18" y="112" font-size="11" class="muted">LINK NOT PUBLISHED</text>`;
+  return `<g transform="translate(${x},${y})"><rect width="416" height="126" rx="12" fill="${color}" opacity=".07" stroke="${color}" stroke-opacity=".5"/><rect x="0" y="0" width="4" height="126" rx="2" fill="${color}"/><text x="18" y="30" font-size="19" font-weight="700">${esc(project.name)}</text><text x="398" y="27" text-anchor="end" font-size="9" fill="${color}">${esc(project.status)}</text><text x="18" y="53" font-size="10" class="muted">${esc(project.type)}</text><text x="18" y="78" font-size="11">${esc(project.description)}</text>${link}</g>`;
+}).join("");
+await save("projects.svg", svg(920, 380, `<text x="28" y="34" class="label">03 / SELECTED BUILDS</text>${projectCards}`));
+
+const stack = svg(920, 150, `
+  <text x="28" y="34" class="label">04 / TOOLKIT</text>
+  ${config.stack.map((item,i)=>{const col=i%5,row=Math.floor(i/5);const x=28+col*178,y=54+row*42;return `<g><rect x="${x}" y="${y}" width="160" height="29" rx="7" fill="${[p.cyan,p.purple,p.lime][i%3]}" opacity=".12" stroke="${[p.cyan,p.purple,p.lime][i%3]}" stroke-opacity=".55"/><text x="${x+80}" y="${y+19}" text-anchor="middle" font-size="11">${esc(item)}</text></g>`}).join("")}
+`);
+await save("stack.svg", stack);
+
+const footer = svg(920, 92, `
+  <text x="28" y="34" class="label">END OF TRANSMISSION</text>
+  <text x="28" y="62" font-size="13"><tspan class="cyan">const</tspan> next = "something interesting"; <tspan class="lime">// always shipping</tspan></text>
+  <text x="890" y="58" text-anchor="end" font-size="11" class="muted">SIM1700 · ${new Date().getUTCFullYear()}</text>
+`);
+await save("footer.svg", footer);
+
+const readme = `<!-- GENERATED FILE — edit profile/config.json and run node profile/fetch.mjs && node profile/render.mjs -->\n\n<p align="center"><img src="profile/cards/header.svg" alt="SIM — GitHub profile header" width="100%"></p>\n\n<p align="center">\n  <img src="profile/cards/stats.svg" alt="GitHub stats" width="100%">\n</p>\n\n<p align="center"><img src="profile/cards/stack.svg" alt="Technology stack" width="100%"></p>\n\n<p align="center"><img src="profile/cards/languages.svg" alt="Language distribution" width="100%"></p>\n\n<p align="center"><img src="profile/cards/projects.svg" alt="Selected projects" width="100%"></p>\n\n<p align="center"><img src="profile/cards/footer.svg" alt="End of transmission" width="100%"></p>\n`;
+await writeFile(resolve(root, "README.generated.md"), readme);
+console.log("Rendered 6 SVG cards and README.generated.md");
