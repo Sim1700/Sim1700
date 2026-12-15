@@ -74,7 +74,7 @@ const stack = svg(920, 150, `
 `);
 await save("stack.svg", stack);
 
-const events = data.activity ?? [];
+const events = [...(data.activity ?? [])].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
 const dayCounts = new Map();
 for (const event of events) {
   if (!event.createdAt) continue;
@@ -92,11 +92,11 @@ const activityCells = Array.from({length:91},(_,index)=>{
   const y = 82 + (index%7)*24;
   const level = count===0 ? 0 : count===1 ? 1 : count<=3 ? 2 : count<=6 ? 3 : 4;
   const fills = ["#202B42", "#17465A", "#087D99", p.cyan, p.lime];
-  return `<rect x="${x}" y="${y}" width="17" height="17" rx="4" fill="${fills[level]}" opacity="${level===0?".75":"1"}><title>${key}: ${count} public events</title></rect>`;
+  return `<rect x="${x}" y="${y}" width="17" height="17" rx="4" fill="${fills[level]}" opacity="${level===0?".75":"1"}"><title>${key}: ${count} public events</title></rect>`;
 }).join("");
 const recentEvents = [...events].slice(0,5).map((event,i)=>{
   const label = (event.type ?? "Event").replace("Event","");
-  const repoName = (event.repo?.name ?? "GitHub").replace("Sim1700/","");
+  const repoName = (typeof event.repo === "string" ? event.repo : event.repo?.name ?? "GitHub").replace("Sim1700/","");
   return `<text x="370" y="${87+i*31}" font-size="11" class="cyan">${esc(label.toUpperCase())}</text><text x="370" y="${101+i*31}" font-size="10" class="muted">${esc(repoName)} · ${esc((event.created_at ?? "").slice(0,10))}</text>`;
 }).join("");
 const activity = svg(920, 280, `
