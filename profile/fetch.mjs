@@ -49,19 +49,20 @@ try {
     query ProfileContributions($login: String!, $from: DateTime!, $to: DateTime!) {
       user(login: $login) {
         contributionsCollection(from: $from, to: $to) {
+          totalCommitContributions
+          totalIssueContributions
+          totalPullRequestContributions
+          totalPullRequestReviewContributions
           contributionCalendar {
             totalContributions
-            totalCommitContributions
-            totalIssueContributions
-            totalPullRequestContributions
-            totalPullRequestReviewContributions
             weeks { contributionDays { date contributionCount color weekday } }
           }
         }
       }
     }
   `, { login: username, from: contributionStart.toISOString(), to: contributionEnd.toISOString() });
-  contributionCalendar = contributionData.user?.contributionsCollection?.contributionCalendar ?? null;
+  const collection = contributionData.user?.contributionsCollection;
+  contributionCalendar = collection?.contributionCalendar ? { ...collection.contributionCalendar, totalCommitContributions: collection.totalCommitContributions, totalIssueContributions: collection.totalIssueContributions, totalPullRequestContributions: collection.totalPullRequestContributions, totalPullRequestReviewContributions: collection.totalPullRequestReviewContributions } : null;
   console.log(`Fetched contribution calendar: ${contributionCalendar?.totalContributions ?? 0} contributions in the last year.`);
 } catch (error) {
   console.warn(`Contribution calendar unavailable: ${error.message}`);
