@@ -160,6 +160,41 @@ const terminal = svg(920, 236, `
 `);
 await save("terminal.svg", terminal);
 
+
+const contributionWeeks = data.contributions?.weeks ?? [];
+const contributionDays = contributionWeeks.flatMap(week => week.contributionDays ?? []);
+const contributionTotal = data.contributions?.totalContributions ?? 0;
+const activeDays = contributionDays.filter(day => day.contributionCount > 0).length;
+let bestStreak = 0, currentStreak = 0;
+for (const day of contributionDays) {
+  if (day.contributionCount > 0) {
+    currentStreak++;
+    bestStreak = Math.max(bestStreak, currentStreak);
+  } else currentStreak = 0;
+}
+const contributionCells = contributionWeeks.map((week,weekIndex) =>
+  (week.contributionDays ?? []).map(day => {
+    const count = day.contributionCount ?? 0;
+    const level = count===0 ? 0 : count===1 ? 1 : count<=3 ? 2 : count<=6 ? 3 : 4;
+    const fills = ["#202B42", "#17465A", "#087D99", p.cyan, p.lime];
+    const x = 30 + weekIndex*16;
+    const y = 91 + day.weekday*16;
+    return `<rect x="${x}" y="${y}" width="11" height="11" rx="3" fill="${fills[level]}"><title>${esc(day.date)}: ${count} contributions</title></rect>`;
+  }).join("")
+).join("");
+const contributionsCard = svg(920, 230, `
+  <text x="28" y="34" class="label">05 / CONTRIBUTION MATRIX</text>
+  <text x="30" y="68" font-size="25" font-weight="700" class="cyan">${contributionTotal.toLocaleString("en-US")}</text>
+  <text x="145" y="67" font-size="10" class="muted">CONTRIBUTIONS IN THE LAST YEAR</text>
+  <text x="890" y="67" text-anchor="end" font-size="10" class="muted">${activeDays} ACTIVE DAYS · BEST STREAK ${bestStreak} DAYS</text>
+  ${contributionCells || '<text x="30" y="112" font-size="12" class="muted">Contribution calendar unavailable — check workflow permissions.</text>'}
+  <text x="30" y="218" font-size="9" class="muted">LESS</text>
+  ${["#202B42","#17465A","#087D99",p.cyan,p.lime].map((c,i)=>`<rect x="${75+i*20}" y="207" width="12" height="12" rx="3" fill="${c}"/>`).join("")}
+  <text x="184" y="218" font-size="9" class="muted">MORE</text>
+  <text x="890" y="218" text-anchor="end" font-size="9" class="muted">SOURCE: GITHUB GRAPHQL CONTRIBUTIONS COLLECTION</text>
+`);
+await save("contributions.svg", contributionsCard);
+
 const footer = svg(920, 92, `
   <text x="28" y="34" class="label">END OF TRANSMISSION</text>
   <text x="28" y="62" font-size="13"><tspan class="cyan">const</tspan> next = "something interesting"; <tspan class="lime">// always shipping</tspan></text>
@@ -167,6 +202,6 @@ const footer = svg(920, 92, `
 `);
 await save("footer.svg", footer);
 
-const readme = `<!-- GENERATED FILE — edit profile/config.json and run node profile/fetch.mjs && node profile/render.mjs -->\n\n<p align="center"><img src="profile/cards/header.svg" alt="SIM — GitHub profile header" width="100%"></p>\n\n<p align="center"><img src="profile/cards/about.svg" alt="About SIM" width="100%"></p>\n\n<p align="center">\n  <img src="profile/cards/stats.svg" alt="GitHub stats" width="100%">\n</p>\n\n<p align="center"><img src="profile/cards/stack.svg" alt="Technology stack" width="100%"></p>\n\n<p align="center"><img src="profile/cards/languages.svg" alt="Language distribution" width="100%"></p>\n\n<p align="center"><img src="profile/cards/projects.svg" alt="Selected projects" width="100%"></p>\n\n<p align="center"><img src="profile/cards/activity.svg" alt="Recent public GitHub activity" width="100%"></p>\n\n<p align="center"><img src="profile/cards/links.svg" alt="Links" width="100%"></p>\n\n<p align="center"><img src="profile/cards/repositories.svg" alt="Public repositories" width="100%"></p>\n\n<p align="center"><img src="profile/cards/terminal.svg" alt="Terminal" width="100%"></p>\n\n<p align="center"><img src="profile/cards/footer.svg" alt="End of transmission" width="100%"></p>\n`;
+const readme = `<!-- GENERATED FILE — edit profile/config.json and run node profile/fetch.mjs && node profile/render.mjs -->\n\n<p align="center"><img src="profile/cards/header.svg" alt="SIM — GitHub profile header" width="100%"></p>\n\n<p align="center"><img src="profile/cards/about.svg" alt="About SIM" width="100%"></p>\n\n<p align="center">\n  <img src="profile/cards/stats.svg" alt="GitHub stats" width="100%">\n</p>\n\n<p align="center"><img src="profile/cards/stack.svg" alt="Technology stack" width="100%"></p>\n\n<p align="center"><img src="profile/cards/languages.svg" alt="Language distribution" width="100%"></p>\n\n<p align="center"><img src="profile/cards/projects.svg" alt="Selected projects" width="100%"></p>\n\n<p align="center"><img src="profile/cards/contributions.svg" alt="GitHub contribution calendar" width="100%"></p>\\n\\n<p align="center"><img src="profile/cards/activity.svg" alt="Recent public GitHub activity" width="100%"></p>\n\n<p align="center"><img src="profile/cards/links.svg" alt="Links" width="100%"></p>\n\n<p align="center"><img src="profile/cards/repositories.svg" alt="Public repositories" width="100%"></p>\n\n<p align="center"><img src="profile/cards/terminal.svg" alt="Terminal" width="100%"></p>\n\n<p align="center"><img src="profile/cards/footer.svg" alt="End of transmission" width="100%"></p>\n`;
 await writeFile(resolve(root, "README.generated.md"), readme);
-console.log("Rendered 6 SVG cards and README.generated.md");
+console.log("Rendered profile SVG cards and README.generated.md");
