@@ -39,6 +39,16 @@ const header = svg(920, 190, `
 `);
 await save("header.svg", header);
 
+const about = svg(920, 154, `
+  <text x="28" y="34" class="label">01 / OPERATOR PROFILE</text>
+  <text x="30" y="70" font-size="17" font-weight="700">Developer. Builder. Curious by default.</text>
+  <text x="30" y="98" font-size="12" class="muted">I build desktop and mobile apps, experiment with Linux, and explore practical AI integrations.</text>
+  <text x="30" y="128" font-size="10" class="cyan">FOCUS</text>
+  <text x="104" y="128" font-size="10">C# / .NET  ·  React Native  ·  PHP  ·  Linux  ·  AI experiments</text>
+  <text x="890" y="128" text-anchor="end" font-size="10" class="muted">${esc(config.location)}</text>
+`);
+await save("about.svg", about);
+
 const stats = svg(920, 190, `
   <text x="28" y="34" class="label">01 / GITHUB TELEMETRY</text>
   ${[
@@ -97,7 +107,7 @@ const activityCells = Array.from({length:91},(_,index)=>{
 const recentEvents = [...events].slice(0,5).map((event,i)=>{
   const label = (event.type ?? "Event").replace("Event","");
   const repoName = (typeof event.repo === "string" ? event.repo : event.repo?.name ?? "GitHub").replace("Sim1700/","");
-  return `<text x="370" y="${87+i*31}" font-size="11" class="cyan">${esc(label.toUpperCase())}</text><text x="370" y="${101+i*31}" font-size="10" class="muted">${esc(repoName)} · ${esc((event.created_at ?? "").slice(0,10))}</text>`;
+  return `<text x="370" y="${87+i*31}" font-size="11" class="cyan">${esc(label.toUpperCase())}</text><text x="370" y="${101+i*31}" font-size="10" class="muted">${esc(repoName)} · ${esc((event.createdAt ?? event.created_at ?? "").slice(0,10))}</text>`;
 }).join("");
 const activity = svg(920, 280, `
   <text x="28" y="34" class="label">05 / ACTIVITY SIGNAL</text>
@@ -127,6 +137,6 @@ const footer = svg(920, 92, `
 `);
 await save("footer.svg", footer);
 
-const readme = `<!-- GENERATED FILE — edit profile/config.json and run node profile/fetch.mjs && node profile/render.mjs -->\n\n<p align="center"><img src="profile/cards/header.svg" alt="SIM — GitHub profile header" width="100%"></p>\n\n<p align="center">\n  <img src="profile/cards/stats.svg" alt="GitHub stats" width="100%">\n</p>\n\n<p align="center"><img src="profile/cards/stack.svg" alt="Technology stack" width="100%"></p>\n\n<p align="center"><img src="profile/cards/languages.svg" alt="Language distribution" width="100%"></p>\n\n<p align="center"><img src="profile/cards/projects.svg" alt="Selected projects" width="100%"></p>\n\n<p align="center"><img src="profile/cards/activity.svg" alt="Recent public GitHub activity" width="100%"></p>\n\n<p align="center"><img src="profile/cards/links.svg" alt="Links" width="100%"></p>\n\n<p align="center"><img src="profile/cards/footer.svg" alt="End of transmission" width="100%"></p>\n`;
+const readme = `<!-- GENERATED FILE — edit profile/config.json and run node profile/fetch.mjs && node profile/render.mjs -->\n\n<p align="center"><img src="profile/cards/header.svg" alt="SIM — GitHub profile header" width="100%"></p>\n\n<p align="center"><img src="profile/cards/about.svg" alt="About SIM" width="100%"></p>\n\n<p align="center">\n  <img src="profile/cards/stats.svg" alt="GitHub stats" width="100%">\n</p>\n\n<p align="center"><img src="profile/cards/stack.svg" alt="Technology stack" width="100%"></p>\n\n<p align="center"><img src="profile/cards/languages.svg" alt="Language distribution" width="100%"></p>\n\n<p align="center"><img src="profile/cards/projects.svg" alt="Selected projects" width="100%"></p>\n\n<p align="center"><img src="profile/cards/activity.svg" alt="Recent public GitHub activity" width="100%"></p>\n\n<p align="center"><img src="profile/cards/links.svg" alt="Links" width="100%"></p>\n\n<p align="center"><img src="profile/cards/footer.svg" alt="End of transmission" width="100%"></p>\n`;
 await writeFile(resolve(root, "README.generated.md"), readme);
 console.log("Rendered 6 SVG cards and README.generated.md");
