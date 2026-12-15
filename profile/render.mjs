@@ -130,6 +130,36 @@ const links = svg(920, 112, `
 `);
 await save("links.svg", links);
 
+const publicRepos = (data.repositories ?? []).filter(repo => repo.name !== config.username).slice(0,4);
+const repoCards = publicRepos.map((repo,i)=>{
+  const x=28+(i%2)*442, y=58+Math.floor(i/2)*94;
+  const accent=[p.cyan,p.purple,p.lime][i%3];
+  return `<a href="${esc(repo.url)}"><g transform="translate(${x},${y})"><rect width="416" height="76" rx="11" fill="${accent}" fill-opacity=".07" stroke="${accent}" stroke-opacity=".45"/><circle cx="20" cy="22" r="4" fill="${accent}"/><text x="34" y="27" font-size="15" font-weight="700">${esc(repo.name)}</text><text x="18" y="53" font-size="10" class="muted">${esc(repo.language ?? "Repository")} · ${Number(repo.stars ?? 0)} stars</text><text x="395" y="52" text-anchor="end" font-size="10" class="cyan">OPEN ↗</text></g></a>`;
+}).join("");
+const reposCard = svg(920, 260, `
+  <text x="28" y="34" class="label">07 / PUBLIC REPOSITORIES</text>
+  ${repoCards || '<text x="30" y="85" font-size="12" class="muted">No public repositories found.</text>'}
+  <text x="890" y="244" text-anchor="end" font-size="9" class="muted">AUTO-DISCOVERED FROM GITHUB · CLICK A CARD TO OPEN</text>
+`);
+await save("repositories.svg", reposCard);
+
+const terminalLines = [
+  ["sim@github", "whoami", "SIM · developer · Warsaw, Poland"],
+  ["sim@github", "ls ./projects", publicRepos.map(repo => repo.name).join("  ") || "No public projects found"],
+  ["sim@github", "git status --short", " M ideas  ·  ?? next-big-thing"],
+  ["sim@github", "echo $STATUS", "BUILDING / LEARNING / SHIPPING"]
+];
+const terminal = svg(920, 236, `
+  <text x="28" y="34" class="label">08 / LIVE TERMINAL</text>
+  <rect x="28" y="52" width="864" height="158" rx="12" fill="#060A15" stroke="#263653"/>
+  <circle cx="48" cy="70" r="4" fill="#FF6B7A"/><circle cx="63" cy="70" r="4" fill="#FFC857"/><circle cx="78" cy="70" r="4" fill="${p.lime}"/>
+  <text x="460" y="74" text-anchor="middle" font-size="9" fill="#8FA3BD">sim@github: ~/profile</text>
+  ${terminalLines.map((line,i)=>`<text x="48" y="${103+i*27}" font-size="11" fill="${p.cyan}">${esc(line[0])} <tspan fill="${p.lime}">❯</tspan> ${esc(line[1])}</text><text x="380" y="${103+i*27}" font-size="10" fill="#B7C7DA">${esc(line[2])}</text>`).join("")}
+  <rect x="48" y="193" width="7" height="12" fill="${p.cyan}"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>
+  <text x="890" y="226" text-anchor="end" font-size="9" class="muted">TERMINAL-STYLE DISPLAY · REAL REPOSITORY NAMES</text>
+`);
+await save("terminal.svg", terminal);
+
 const footer = svg(920, 92, `
   <text x="28" y="34" class="label">END OF TRANSMISSION</text>
   <text x="28" y="62" font-size="13"><tspan class="cyan">const</tspan> next = "something interesting"; <tspan class="lime">// always shipping</tspan></text>
@@ -137,6 +167,6 @@ const footer = svg(920, 92, `
 `);
 await save("footer.svg", footer);
 
-const readme = `<!-- GENERATED FILE — edit profile/config.json and run node profile/fetch.mjs && node profile/render.mjs -->\n\n<p align="center"><img src="profile/cards/header.svg" alt="SIM — GitHub profile header" width="100%"></p>\n\n<p align="center"><img src="profile/cards/about.svg" alt="About SIM" width="100%"></p>\n\n<p align="center">\n  <img src="profile/cards/stats.svg" alt="GitHub stats" width="100%">\n</p>\n\n<p align="center"><img src="profile/cards/stack.svg" alt="Technology stack" width="100%"></p>\n\n<p align="center"><img src="profile/cards/languages.svg" alt="Language distribution" width="100%"></p>\n\n<p align="center"><img src="profile/cards/projects.svg" alt="Selected projects" width="100%"></p>\n\n<p align="center"><img src="profile/cards/activity.svg" alt="Recent public GitHub activity" width="100%"></p>\n\n<p align="center"><img src="profile/cards/links.svg" alt="Links" width="100%"></p>\n\n<p align="center"><img src="profile/cards/footer.svg" alt="End of transmission" width="100%"></p>\n`;
+const readme = `<!-- GENERATED FILE — edit profile/config.json and run node profile/fetch.mjs && node profile/render.mjs -->\n\n<p align="center"><img src="profile/cards/header.svg" alt="SIM — GitHub profile header" width="100%"></p>\n\n<p align="center"><img src="profile/cards/about.svg" alt="About SIM" width="100%"></p>\n\n<p align="center">\n  <img src="profile/cards/stats.svg" alt="GitHub stats" width="100%">\n</p>\n\n<p align="center"><img src="profile/cards/stack.svg" alt="Technology stack" width="100%"></p>\n\n<p align="center"><img src="profile/cards/languages.svg" alt="Language distribution" width="100%"></p>\n\n<p align="center"><img src="profile/cards/projects.svg" alt="Selected projects" width="100%"></p>\n\n<p align="center"><img src="profile/cards/activity.svg" alt="Recent public GitHub activity" width="100%"></p>\n\n<p align="center"><img src="profile/cards/links.svg" alt="Links" width="100%"></p>\n\n<p align="center"><img src="profile/cards/repositories.svg" alt="Public repositories" width="100%"></p>\n\n<p align="center"><img src="profile/cards/terminal.svg" alt="Terminal" width="100%"></p>\n\n<p align="center"><img src="profile/cards/footer.svg" alt="End of transmission" width="100%"></p>\n`;
 await writeFile(resolve(root, "README.generated.md"), readme);
 console.log("Rendered 6 SVG cards and README.generated.md");
