@@ -74,6 +74,52 @@ const stack = svg(920, 150, `
 `);
 await save("stack.svg", stack);
 
+const events = data.activity ?? [];
+const dayCounts = new Map();
+for (const event of events) {
+  if (!event.createdAt) continue;
+  const day = event.createdAt.slice(0, 10);
+  dayCounts.set(day, (dayCounts.get(day) ?? 0) + 1);
+}
+const today = new Date();
+today.setUTCHours(0,0,0,0);
+const activityCells = Array.from({length:91},(_,index)=>{
+  const date = new Date(today);
+  date.setUTCDate(today.getUTCDate() - (90-index));
+  const key = date.toISOString().slice(0,10);
+  const count = dayCounts.get(key) ?? 0;
+  const x = 30 + Math.floor(index/7)*24;
+  const y = 82 + (index%7)*24;
+  const level = count===0 ? 0 : count===1 ? 1 : count<=3 ? 2 : count<=6 ? 3 : 4;
+  const fills = ["#202B42", "#17465A", "#087D99", p.cyan, p.lime];
+  return `<rect x="${x}" y="${y}" width="17" height="17" rx="4" fill="${fills[level]}" opacity="${level===0?".75":"1"}><title>${key}: ${count} public events</title></rect>`;
+}).join("");
+const recentEvents = [...events].slice(0,5).map((event,i)=>{
+  const label = (event.type ?? "Event").replace("Event","");
+  const repoName = (event.repo?.name ?? "GitHub").replace("Sim1700/","");
+  return `<text x="370" y="${87+i*31}" font-size="11" class="cyan">${esc(label.toUpperCase())}</text><text x="370" y="${101+i*31}" font-size="10" class="muted">${esc(repoName)} · ${esc((event.created_at ?? "").slice(0,10))}</text>`;
+}).join("");
+const activity = svg(920, 280, `
+  <text x="28" y="34" class="label">05 / ACTIVITY SIGNAL</text>
+  <text x="30" y="62" font-size="10" class="muted">PUBLIC EVENTS · LAST 90 DAYS</text>
+  ${activityCells}
+  <text x="30" y="264" font-size="9" class="muted">LESS</text>
+  ${["#202B42","#17465A","#087D99",p.cyan,p.lime].map((c,i)=>`<rect x="${75+i*20}" y="251" width="13" height="13" rx="3" fill="${c}"/>`).join("")}
+  <text x="184" y="262" font-size="9" class="muted">MORE</text>
+  <text x="370" y="62" font-size="10" class="muted">LATEST PUBLIC SIGNALS</text>
+  ${recentEvents || '<text x="370" y="92" font-size="11" class="muted">No recent public events found.</text>'}
+  <text x="890" y="264" text-anchor="end" font-size="9" class="muted">EVENTS ARE NOT THE SAME AS PRIVATE CONTRIBUTIONS</text>
+`);
+await save("activity.svg", activity);
+
+const links = svg(920, 112, `
+  <text x="28" y="34" class="label">06 / FIND ME</text>
+  <a href="https://github.com/${esc(config.username)}"><text x="30" y="76" font-size="15" class="cyan">GITHUB ↗</text></a>
+  <a href="https://szymonlinek.pl"><text x="250" y="76" font-size="15" class="purple">SZYMONLINEK.PL ↗</text></a>
+  <text x="890" y="76" text-anchor="end" font-size="10" class="muted">OPEN TO COOL PROJECTS</text>
+`);
+await save("links.svg", links);
+
 const footer = svg(920, 92, `
   <text x="28" y="34" class="label">END OF TRANSMISSION</text>
   <text x="28" y="62" font-size="13"><tspan class="cyan">const</tspan> next = "something interesting"; <tspan class="lime">// always shipping</tspan></text>
