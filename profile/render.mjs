@@ -34,7 +34,7 @@ const header = svg(920, 190, `
   <text x="34" y="49" class="label">GITHUB PROFILE // SYSTEM ONLINE</text>
   <text x="30" y="116" font-size="64" font-weight="800" letter-spacing="-3" class="glow">SIM<tspan class="cyan">_</tspan></text>
   <text x="35" y="150" font-size="14" class="muted">${esc(config.tagline)}</text>
-  <text x="884" y="45" text-anchor="end" font-size="12" class="lime">● AVAILABLE TO BUILD</text>
+  <circle cx="756" cy="41" r="4" fill="${p.lime}"><animate attributeName="opacity" values=".35;1;.35" dur="1.8s" repeatCount="indefinite"/></circle><text x="884" y="45" text-anchor="end" font-size="12" class="lime">PROFILE SYSTEM // ONLINE</text>
   <text x="884" y="165" text-anchor="end" font-size="12" class="muted">${esc(config.location)}  /  @${esc(config.username)}</text>
 `);
 await save("header.svg", header);
@@ -61,22 +61,36 @@ const stats = svg(920, 190, `
 `);
 await save("stats.svg", stats);
 
-const maxBytes = Math.max(1, ...data.languages.map(x => x.bytes));
+const totalLanguageBytes = Math.max(1, data.languages.reduce((sum,item)=>sum+item.bytes,0));
 const languageRows = data.languages.length ? data.languages : [{name:"No public language data yet",bytes:1}];
-const languages = svg(920, 240, `
+const languageHeight = Math.max(240, 90 + languageRows.length*29);
+const languages = svg(920, languageHeight, `
   <text x="28" y="34" class="label">02 / LANGUAGE DISTRIBUTION</text>
-  ${languageRows.map((item,i)=>{const y=68+i*27;const pct=Math.round(item.bytes/maxBytes*100);const colors=[p.cyan,p.purple,p.lime,"#5F8CFF","#FF72C6","#FFC857"];return `<text x="30" y="${y}" font-size="12">${esc(item.name)}</text><rect x="260" y="${y-11}" width="560" height="10" rx="5" fill="#26354D"/><rect x="260" y="${y-11}" width="${Math.max(3,560*item.bytes/maxBytes)}" height="10" rx="5" fill="${colors[i%colors.length]}"><animate attributeName="width" from="0" to="${Math.max(3,560*item.bytes/maxBytes)}" dur="1.1s" fill="freeze"/></rect><text x="875" y="${y}" text-anchor="end" font-size="11" class="muted">${pct}%</text>`}).join("")}
-  <text x="890" y="222" text-anchor="end" font-size="9" class="muted">BASED ON PUBLIC REPOSITORY LANGUAGE BYTES</text>
+  ${languageRows.map((item,i)=>{const y=68+i*29;const pct=item.bytes/totalLanguageBytes*100;const barWidth=560*pct/100;const colors=[p.cyan,p.purple,p.lime,"#5F8CFF","#FF72C6","#FFC857"];return `<text x="30" y="${y}" font-size="12">${esc(item.name)}</text><rect x="260" y="${y-11}" width="560" height="10" rx="5" fill="#26354D"/><rect x="260" y="${y-11}" width="${Math.max(3,barWidth)}" height="10" rx="5" fill="${colors[i%colors.length]}"><animate attributeName="width" from="0" to="${Math.max(3,barWidth)}" dur="1.1s" fill="freeze"/></rect><text x="875" y="${y}" text-anchor="end" font-size="11" class="muted">${pct.toFixed(1)}% · ${(item.bytes/1024).toFixed(1)} KB</text>`}).join("")}
+  <text x="890" y="${languageHeight-18}" text-anchor="end" font-size="9" class="muted">SHARE OF ALL DETECTED PUBLIC REPOSITORY LANGUAGE BYTES</text>
 `);
 await save("languages.svg", languages);
 
 const projectCards = config.projects.map((project,i)=>{
   const x=28+(i%2)*442, y=58+Math.floor(i/2)*148;
   const color=p[project.accent] ?? p.cyan;
-  const link=project.url ? `<a href="${esc(project.url)}"><text x="18" y="112" font-size="11" class="cyan">OPEN PROJECT ↗</text></a>` : `<text x="18" y="112" font-size="11" class="muted">LINK NOT PUBLISHED</text>`;
-  return `<g transform="translate(${x},${y})"><rect width="416" height="126" rx="12" fill="${color}" opacity=".07" stroke="${color}" stroke-opacity=".5"/><rect x="0" y="0" width="4" height="126" rx="2" fill="${color}"/><text x="18" y="30" font-size="19" font-weight="700">${esc(project.name)}</text><text x="398" y="27" text-anchor="end" font-size="9" fill="${color}">${esc(project.status)}</text><text x="18" y="53" font-size="10" class="muted">${esc(project.type)}</text><text x="18" y="78" font-size="11">${esc(project.description)}</text>${link}</g>`;
+  const isPublic=Boolean(project.url);
+  const link=isPublic ? `<a href="${esc(project.url)}"><text x="18" y="112" font-size="11" class="cyan">OPEN REPOSITORY ↗</text></a>` : `<text x="18" y="112" font-size="11" class="muted">PRIVATE / NOT PUBLISHED</text>`;
+  return `<g transform="translate(${x},${y})"><rect width="416" height="126" rx="12" fill="${color}" fill-opacity=".055" stroke="${color}" stroke-opacity=".5"/><rect x="0" y="0" width="4" height="126" rx="2" fill="${color}"/><circle cx="22" cy="25" r="4" fill="${color}"><animate attributeName="opacity" values=".35;1;.35" dur="2.4s" repeatCount="indefinite"/></circle><text x="36" y="31" font-size="19" font-weight="700">${esc(project.name)}</text><rect x="252" y="13" width="146" height="23" rx="11" fill="${color}" fill-opacity=".12"/><text x="325" y="28" text-anchor="middle" font-size="8" fill="${color}">${esc(project.status)}</text><text x="18" y="57" font-size="10" class="muted">${esc(project.type)}</text><text x="18" y="81" font-size="11">${esc(project.description)}</text>${link}</g>`;
 }).join("");
 await save("projects.svg", svg(920, 380, `<text x="28" y="34" class="label">03 / SELECTED BUILDS</text>${projectCards}`));
+
+const activeProjects = config.projects.filter(project => /IN DEVELOPMENT|PROTOTYPE|ACTIVE|BUILDING/i.test(project.status));
+const nowRows = activeProjects.map((project,i)=>{
+  const y=70+i*39, color=p[project.accent] ?? p.cyan;
+  return `<g><circle cx="42" cy="${y-4}" r="4" fill="${color}"><animate attributeName="opacity" values=".35;1;.35" dur="${1.5+i*.25}s" repeatCount="indefinite"/></circle><text x="60" y="${y}" font-size="13" font-weight="700">${esc(project.name)}</text><text x="300" y="${y}" font-size="10" class="muted">${esc(project.type)}</text><text x="875" y="${y}" text-anchor="end" font-size="10" fill="${color}">${esc(project.status)}</text></g>`;
+}).join("");
+const nowCard = svg(920, Math.max(190,105+activeProjects.length*39), `
+  <text x="28" y="34" class="label">04 / CURRENTLY BUILDING</text>
+  ${nowRows || '<text x="30" y="85" font-size="12" class="muted">No active builds listed in profile/config.json.</text>'}
+  <text x="890" y="${Math.max(190,105+activeProjects.length*39)-16}" text-anchor="end" font-size="9" class="muted">PROJECT STATUS IS MAINTAINED IN profile/config.json</text>
+`);
+await save("now.svg", nowCard);
 
 const stack = svg(920, 150, `
   <text x="28" y="34" class="label">04 / TOOLKIT</text>
@@ -146,8 +160,8 @@ await save("repositories.svg", reposCard);
 const terminalLines = [
   ["sim@github", "whoami", "SIM · developer · Warsaw, Poland"],
   ["sim@github", "ls ./projects", publicRepos.map(repo => repo.name).join("  ") || "No public projects found"],
-  ["sim@github", "git status --short", " M ideas  ·  ?? next-big-thing"],
-  ["sim@github", "echo $STATUS", "BUILDING / LEARNING / SHIPPING"]
+  ["sim@github", "profile status", `${config.projects.length} projects tracked · ${activeProjects.length} active`],
+  ["sim@github", "echo $MODE", "BUILD / TEST / REPEAT"]
 ];
 const terminal = svg(920, 236, `
   <text x="28" y="34" class="label">08 / LIVE TERMINAL</text>
@@ -216,6 +230,6 @@ const footer = svg(920, 92, `
 `);
 await save("footer.svg", footer);
 
-const readme = `<!-- GENERATED FILE — edit profile/config.json and run node profile/fetch.mjs && node profile/render.mjs -->\n\n<p align="center"><img src="profile/cards/header.svg" alt="SIM — GitHub profile header" width="100%"></p>\n\n<p align="center"><img src="profile/cards/about.svg" alt="About SIM" width="100%"></p>\n\n<p align="center">\n  <img src="profile/cards/stats.svg" alt="GitHub stats" width="100%">\n</p>\n\n<p align="center"><img src="profile/cards/stack.svg" alt="Technology stack" width="100%"></p>\n\n<p align="center"><img src="profile/cards/languages.svg" alt="Language distribution" width="100%"></p>\n\n<p align="center"><img src="profile/cards/projects.svg" alt="Selected projects" width="100%"></p>\n\n<p align="center"><img src="profile/cards/contributions.svg" alt="GitHub contribution calendar" width="100%"></p>\n\n<p align="center"><img src="profile/cards/contribution-breakdown.svg" alt="GitHub contribution breakdown" width="100%"></p>\n\n<p align="center"><img src="profile/cards/activity.svg" alt="Recent public GitHub activity" width="100%"></p>\n\n<p align="center"><img src="profile/cards/links.svg" alt="Links" width="100%"></p>\n\n<p align="center"><img src="profile/cards/repositories.svg" alt="Public repositories" width="100%"></p>\n\n<p align="center"><img src="profile/cards/terminal.svg" alt="Terminal" width="100%"></p>\n\n<p align="center"><img src="profile/cards/footer.svg" alt="End of transmission" width="100%"></p>\n`;
+const readme = `<!-- GENERATED FILE — edit profile/config.json and run node profile/fetch.mjs && node profile/render.mjs -->\n\n<p align="center"><img src="profile/cards/header.svg" alt="SIM — GitHub profile header" width="100%"></p>\n\n<p align="center"><img src="profile/cards/about.svg" alt="About SIM" width="100%"></p>\n\n<p align="center">\n  <img src="profile/cards/stats.svg" alt="GitHub stats" width="100%">\n</p>\n\n<p align="center"><img src="profile/cards/stack.svg" alt="Technology stack" width="100%"></p>\n\n<p align="center"><img src="profile/cards/languages.svg" alt="Language distribution" width="100%"></p>\n\n<p align="center"><img src="profile/cards/projects.svg" alt="Selected projects" width="100%"></p>\n\n<p align="center"><img src="profile/cards/now.svg" alt="Currently building" width="100%"></p>\n\n<p align="center"><img src="profile/cards/contributions.svg" alt="GitHub contribution calendar" width="100%"></p>\n\n<p align="center"><img src="profile/cards/contribution-breakdown.svg" alt="GitHub contribution breakdown" width="100%"></p>\n\n<p align="center"><img src="profile/cards/activity.svg" alt="Recent public GitHub activity" width="100%"></p>\n\n<p align="center"><img src="profile/cards/links.svg" alt="Links" width="100%"></p>\n\n<p align="center"><img src="profile/cards/repositories.svg" alt="Public repositories" width="100%"></p>\n\n<p align="center"><img src="profile/cards/terminal.svg" alt="Terminal" width="100%"></p>\n\n<p align="center"><img src="profile/cards/footer.svg" alt="End of transmission" width="100%"></p>\n`;
 await writeFile(resolve(root, "README.generated.md"), readme);
 console.log("Rendered profile SVG cards and README.generated.md");
