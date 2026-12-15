@@ -1,0 +1,53 @@
+{
+  "username": "Sim1700",
+  "displayName": "SIM",
+  "location": "Warsaw, Poland",
+  "tagline": "Building useful things. Breaking them. Making them better.",
+  "palette": {
+    "background": "#080B1A",
+    "surface": "#10172B",
+    "cyan": "#00D9FF",
+    "purple": "#8B5CFF",
+    "lime": "#B6FF4A",
+    "text": "#EAF6FF",
+    "muted": "#8FA3BD"
+  },
+  "stack": [
+    "C#", ".NET", "PHP", "JavaScript", "TypeScript",
+    "React Native", "Expo", "SQL", "HTML", "CSS"
+  ],
+  "projects": [
+    {
+      "name": "SHUTTRA",
+      "type": "iOS photography",
+      "description": "A minimalist camera app focused on the photo, not the noise.",
+      "status": "IN DEVELOPMENT",
+      "url": null,
+      "accent": "cyan"
+    },
+    {
+      "name": "VAULT",
+      "type": "Privacy-first app",
+      "description": "A local-first vault for passwords, notes and cards.",
+      "status": "IN DEVELOPMENT",
+      "url": null,
+      "accent": "purple"
+    },
+    {
+      "name": "KasztanOS",
+      "type": "Linux / desktop",
+      "description": "An experimental desktop operating system built around Fedora Kinoite.",
+      "status": "PROTOTYPE",
+      "url": "https://github.com/Sim1700/KasztanOS",
+      "accent": "lime"
+    },
+    {
+      "name": "CarDex",
+      "type": "AI / automotive",
+      "description": "An app that recognises cars and turns the result into useful information.",
+      "status": "IN DEVELOPMENT",
+      "url": null,
+      "accent": "cyan"
+    }
+  ]
+}
