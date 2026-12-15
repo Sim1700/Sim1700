@@ -102,7 +102,7 @@ const activityCells = Array.from({length:91},(_,index)=>{
   const y = 82 + (index%7)*24;
   const level = count===0 ? 0 : count===1 ? 1 : count<=3 ? 2 : count<=6 ? 3 : 4;
   const fills = ["#202B42", "#17465A", "#087D99", p.cyan, p.lime];
-  return `<rect x="${x}" y="${y}" width="17" height="17" rx="4" fill="${fills[level]}" opacity="${level===0?".75":"1"}"><title>${key}: ${count} public events</title></rect>`;
+  return `<rect x="${x}" y="${y}" width="17" height="17" rx="4" fill="${fills[level]}" opacity="${level===0?".75":"1"}"><title>${key}: ${count} public commits</title></rect>`;
 }).join("");
 const recentEvents = [...events].slice(0,5).map((event,i)=>{
   const label = (event.type ?? "Event").replace("Event","");
@@ -111,14 +111,14 @@ const recentEvents = [...events].slice(0,5).map((event,i)=>{
 }).join("");
 const activity = svg(920, 280, `
   <text x="28" y="34" class="label">05 / ACTIVITY SIGNAL</text>
-  <text x="30" y="62" font-size="10" class="muted">PUBLIC EVENTS · LAST 90 DAYS</text>
+  <text x="30" y="62" font-size="10" class="muted">PUBLIC COMMITS · LAST 90 DAYS</text>
   ${activityCells}
   <text x="30" y="264" font-size="9" class="muted">LESS</text>
   ${["#202B42","#17465A","#087D99",p.cyan,p.lime].map((c,i)=>`<rect x="${75+i*20}" y="251" width="13" height="13" rx="3" fill="${c}"/>`).join("")}
   <text x="184" y="262" font-size="9" class="muted">MORE</text>
   <text x="370" y="62" font-size="10" class="muted">LATEST PUBLIC SIGNALS</text>
   ${recentEvents || '<text x="370" y="92" font-size="11" class="muted">No recent public events found.</text>'}
-  <text x="890" y="264" text-anchor="end" font-size="9" class="muted">EVENTS ARE NOT THE SAME AS PRIVATE CONTRIBUTIONS</text>
+  <text x="890" y="264" text-anchor="end" font-size="9" class="muted">ONLY PUBLIC REPOSITORY COMMITS ARE COUNTED</text>
 `);
 await save("activity.svg", activity);
 
