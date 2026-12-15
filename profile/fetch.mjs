@@ -99,7 +99,6 @@ for (const repo of ownedRepos) {
 
 const languages = [...languageTotals.entries()]
   .sort((a, b) => b[1] - a[1])
-  .slice(0, 6)
   .map(([name, bytes]) => ({ name, bytes }));
 
 const data = {
