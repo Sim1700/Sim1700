@@ -62,7 +62,8 @@ try {
 } catch (error) {
   console.warn(`Contribution calendar unavailable: ${error.message}`);
 }
-\nconst ownedRepos = repos.filter(repo => !repo.fork && !repo.archived);
+
+const ownedRepos = repos.filter(repo => !repo.fork && !repo.archived);
 const commitLists = await Promise.all(ownedRepos.map(async repo => {
   try {
     const commits = await github(`repos/${username}/${repo.name}/commits?author=${username}&per_page=100`);
