@@ -1,16 +1,15 @@
-## Hi there 👋
+<!-- GENERATED FILE — edit profile/config.json and run node profile/fetch.mjs && node profile/render.mjs -->
 
-<!--
-**Sim1700/Sim1700** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="center"><img src="profile/cards/header.svg" alt="SIM — GitHub profile header" width="100%"></p>
 
-Here are some ideas to get you started:
+<p align="center">
+  <img src="profile/cards/stats.svg" alt="GitHub stats" width="100%">
+</p>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<p align="center"><img src="profile/cards/stack.svg" alt="Technology stack" width="100%"></p>
+
+<p align="center"><img src="profile/cards/languages.svg" alt="Language distribution" width="100%"></p>
+
+<p align="center"><img src="profile/cards/projects.svg" alt="Selected projects" width="100%"></p>
+
+<p align="center"><img src="profile/cards/footer.svg" alt="End of transmission" width="100%"></p>

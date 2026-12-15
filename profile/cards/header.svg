@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="190" viewBox="0 0 920 190" role="img">
+  <style>
+    text{font-family:JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace;fill:#EAF6FF}
+    .muted{fill:#8FA3BD} .cyan{fill:#00D9FF} .purple{fill:#8B5CFF} .lime{fill:#B6FF4A}
+    .label{font-size:11px;letter-spacing:2px;fill:#8FA3BD}
+    .value{font-size:25px;font-weight:700}
+    .panel{fill:#10172B;stroke:#253653;stroke-width:1}
+    .glow{filter:drop-shadow(0 0 7px #00D9FF66)}
+    @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+    @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    @media(prefers-color-scheme:light){.panel{fill:#F4F7FF;stroke:#C9D5E8}text{fill:#10172B}.muted,.label{fill:#52647D}}
+  </style><rect width="100%" height="100%" rx="18" class="panel"/>
+  <defs><linearGradient id="line" x1="0" x2="1"><stop stop-color="#00D9FF"/><stop offset=".55" stop-color="#8B5CFF"/><stop offset="1" stop-color="#B6FF4A"/></linearGradient></defs>
+  <rect x="0" y="0" width="920" height="5" rx="3" fill="url(#line)"/>
+  <g opacity=".18" fill="#00D9FF"><rect x="610" y="18" width="5" height="5" rx="1"/><rect x="652" y="18" width="5" height="5" rx="1"/><rect x="694" y="18" width="5" height="5" rx="1"/><rect x="736" y="18" width="5" height="5" rx="1"/><rect x="778" y="18" width="5" height="5" rx="1"/><rect x="820" y="18" width="5" height="5" rx="1"/><rect x="862" y="18" width="5" height="5" rx="1"/><rect x="610" y="43" width="5" height="5" rx="1"/><rect x="652" y="43" width="5" height="5" rx="1"/><rect x="694" y="43" width="5" height="5" rx="1"/><rect x="736" y="43" width="5" height="5" rx="1"/><rect x="778" y="43" width="5" height="5" rx="1"/><rect x="820" y="43" width="5" height="5" rx="1"/><rect x="862" y="43" width="5" height="5" rx="1"/><rect x="610" y="68" width="5" height="5" rx="1"/><rect x="652" y="68" width="5" height="5" rx="1"/><rect x="694" y="68" width="5" height="5" rx="1"/><rect x="736" y="68" width="5" height="5" rx="1"/><rect x="778" y="68" width="5" height="5" rx="1"/><rect x="820" y="68" width="5" height="5" rx="1"/><rect x="862" y="68" width="5" height="5" rx="1"/><rect x="610" y="93" width="5" height="5" rx="1"/><rect x="652" y="93" width="5" height="5" rx="1"/><rect x="694" y="93" width="5" height="5" rx="1"/><rect x="736" y="93" width="5" height="5" rx="1"/><rect x="778" y="93" width="5" height="5" rx="1"/><rect x="820" y="93" width="5" height="5" rx="1"/><rect x="862" y="93" width="5" height="5" rx="1"/><rect x="610" y="118" width="5" height="5" rx="1"/><rect x="652" y="118" width="5" height="5" rx="1"/><rect x="694" y="118" width="5" height="5" rx="1"/><rect x="736" y="118" width="5" height="5" rx="1"/><rect x="778" y="118" width="5" height="5" rx="1"/><rect x="820" y="118" width="5" height="5" rx="1"/><rect x="862" y="118" width="5" height="5" rx="1"/><rect x="610" y="143" width="5" height="5" rx="1"/><rect x="652" y="143" width="5" height="5" rx="1"/><rect x="694" y="143" width="5" height="5" rx="1"/><rect x="736" y="143" width="5" height="5" rx="1"/><rect x="778" y="143" width="5" height="5" rx="1"/><rect x="820" y="143" width="5" height="5" rx="1"/><rect x="862" y="143" width="5" height="5" rx="1"/></g>
+  <text x="34" y="49" class="label">GITHUB PROFILE // SYSTEM ONLINE</text>
+  <text x="30" y="116" font-size="64" font-weight="800" letter-spacing="-3" class="glow">SIM<tspan class="cyan">_</tspan></text>
+  <text x="35" y="150" font-size="14" class="muted">Building useful things. Breaking them. Making them better.</text>
+  <text x="884" y="45" text-anchor="end" font-size="12" class="lime">● AVAILABLE TO BUILD</text>
+  <text x="884" y="165" text-anchor="end" font-size="12" class="muted">Warsaw, Poland  /  @Sim1700</text>
+</svg>

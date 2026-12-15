@@ -1,0 +1,100 @@
+{
+  "fetchedAt": "2026-12-15T19:38:46.953Z",
+  "user": {
+    "login": "Sim1700",
+    "name": "Szymon Linek",
+    "bio": "Building useful things. Breaking them. Making them better.",
+    "location": "Warsaw",
+    "avatarUrl": "https://avatars.githubusercontent.com/u/212732445?v=4",
+    "htmlUrl": "https://github.com/Sim1700",
+    "publicRepos": 7,
+    "followers": 0,
+    "following": 0,
+    "createdAt": "2025-05-21T13:46:32Z"
+  },
+  "totals": {
+    "repositories": 7,
+    "stars": 0,
+    "forks": 0
+  },
+  "languages": [
+    {
+      "name": "PHP",
+      "bytes": 210322
+    },
+    {
+      "name": "CSS",
+      "bytes": 115820
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 53568
+    },
+    {
+      "name": "HTML",
+      "bytes": 10004
+    },
+    {
+      "name": "Hack",
+      "bytes": 693
+    }
+  ],
+  "repositories": [
+    {
+      "name": "Sim1700",
+      "description": null,
+      "url": "https://github.com/Sim1700/Sim1700",
+      "language": "JavaScript",
+      "stars": 0,
+      "updatedAt": "2026-12-15T19:38:23Z"
+    },
+    {
+      "name": "SpaceTrader",
+      "description": null,
+      "url": "https://github.com/Sim1700/SpaceTrader",
+      "language": "CSS",
+      "stars": 0,
+      "updatedAt": "2026-07-10T15:58:11Z"
+    },
+    {
+      "name": "Szyfrowanie",
+      "description": null,
+      "url": "https://github.com/Sim1700/Szyfrowanie",
+      "language": "JavaScript",
+      "stars": 0,
+      "updatedAt": "2026-07-10T15:45:17Z"
+    },
+    {
+      "name": "Uciekajacy-Kwadrat",
+      "description": null,
+      "url": "https://github.com/Sim1700/Uciekajacy-Kwadrat",
+      "language": "JavaScript",
+      "stars": 0,
+      "updatedAt": "2026-07-10T15:37:57Z"
+    },
+    {
+      "name": "Kalkulator",
+      "description": null,
+      "url": "https://github.com/Sim1700/Kalkulator",
+      "language": "HTML",
+      "stars": 0,
+      "updatedAt": "2026-07-10T15:30:10Z"
+    },
+    {
+      "name": "Gra",
+      "description": null,
+      "url": "https://github.com/Sim1700/Gra",
+      "language": "PHP",
+      "stars": 0,
+      "updatedAt": "2026-06-25T15:19:08Z"
+    },
+    {
+      "name": "4WheelDeal",
+      "description": null,
+      "url": "https://github.com/Sim1700/4WheelDeal",
+      "language": "PHP",
+      "stars": 0,
+      "updatedAt": "2026-06-23T14:56:54Z"
+    }
+  ]
+}

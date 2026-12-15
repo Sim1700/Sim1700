@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="92" viewBox="0 0 920 92" role="img">
+  <style>
+    text{font-family:JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace;fill:#EAF6FF}
+    .muted{fill:#8FA3BD} .cyan{fill:#00D9FF} .purple{fill:#8B5CFF} .lime{fill:#B6FF4A}
+    .label{font-size:11px;letter-spacing:2px;fill:#8FA3BD}
+    .value{font-size:25px;font-weight:700}
+    .panel{fill:#10172B;stroke:#253653;stroke-width:1}
+    .glow{filter:drop-shadow(0 0 7px #00D9FF66)}
+    @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+    @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    @media(prefers-color-scheme:light){.panel{fill:#F4F7FF;stroke:#C9D5E8}text{fill:#10172B}.muted,.label{fill:#52647D}}
+  </style><rect width="100%" height="100%" rx="18" class="panel"/>
+  <text x="28" y="34" class="label">END OF TRANSMISSION</text>
+  <text x="28" y="62" font-size="13"><tspan class="cyan">const</tspan> next = "something interesting"; <tspan class="lime">// always shipping</tspan></text>
+  <text x="890" y="58" text-anchor="end" font-size="11" class="muted">SIM1700 · 2026</text>
+</svg>
