@@ -2,6 +2,8 @@
 
 <p align="center"><img src="profile/cards/header.svg" alt="SIM — GitHub profile header" width="100%"></p>
 
+<p align="center"><img src="profile/cards/about.svg" alt="About SIM" width="100%"></p>
+
 <p align="center">
   <img src="profile/cards/stats.svg" alt="GitHub stats" width="100%">
 </p>
