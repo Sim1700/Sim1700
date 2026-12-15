@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="236" viewBox="0 0 920 236" role="img">
+  <style>
+    text{font-family:JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace;fill:#EAF6FF}
+    .muted{fill:#8FA3BD} .cyan{fill:#00D9FF} .purple{fill:#8B5CFF} .lime{fill:#B6FF4A}
+    .label{font-size:11px;letter-spacing:2px;fill:#8FA3BD}
+    .value{font-size:25px;font-weight:700}
+    .panel{fill:#10172B;stroke:#253653;stroke-width:1}
+    .glow{filter:drop-shadow(0 0 7px #00D9FF66)}
+    @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+    @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    @media(prefers-color-scheme:light){.panel{fill:#F4F7FF;stroke:#C9D5E8}text{fill:#10172B}.muted,.label{fill:#52647D}}
+  </style><rect width="100%" height="100%" rx="18" class="panel"/>
+  <text x="28" y="34" class="label">08 / LIVE TERMINAL</text>
+  <rect x="28" y="52" width="864" height="158" rx="12" fill="#060A15" stroke="#263653"/>
+  <circle cx="48" cy="70" r="4" fill="#FF6B7A"/><circle cx="63" cy="70" r="4" fill="#FFC857"/><circle cx="78" cy="70" r="4" fill="#B6FF4A"/>
+  <text x="460" y="74" text-anchor="middle" font-size="9" fill="#8FA3BD">sim@github: ~/profile</text>
+  <text x="48" y="103" font-size="11" fill="#00D9FF">sim@github <tspan fill="#B6FF4A">❯</tspan> whoami</text><text x="380" y="103" font-size="10" fill="#B7C7DA">SIM · developer · Warsaw, Poland</text><text x="48" y="130" font-size="11" fill="#00D9FF">sim@github <tspan fill="#B6FF4A">❯</tspan> ls ./projects</text><text x="380" y="130" font-size="10" fill="#B7C7DA">SpaceTrader  Szyfrowanie  Uciekajacy-Kwadrat  Kalkulator</text><text x="48" y="157" font-size="11" fill="#00D9FF">sim@github <tspan fill="#B6FF4A">❯</tspan> git status --short</text><text x="380" y="157" font-size="10" fill="#B7C7DA"> M ideas  ·  ?? next-big-thing</text><text x="48" y="184" font-size="11" fill="#00D9FF">sim@github <tspan fill="#B6FF4A">❯</tspan> echo $STATUS</text><text x="380" y="184" font-size="10" fill="#B7C7DA">BUILDING / LEARNING / SHIPPING</text>
+  <rect x="48" y="193" width="7" height="12" fill="#00D9FF"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>
+  <text x="890" y="226" text-anchor="end" font-size="9" class="muted">TERMINAL-STYLE DISPLAY · REAL REPOSITORY NAMES</text>
+</svg>

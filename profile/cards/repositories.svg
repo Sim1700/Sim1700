@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="260" viewBox="0 0 920 260" role="img">
+  <style>
+    text{font-family:JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace;fill:#EAF6FF}
+    .muted{fill:#8FA3BD} .cyan{fill:#00D9FF} .purple{fill:#8B5CFF} .lime{fill:#B6FF4A}
+    .label{font-size:11px;letter-spacing:2px;fill:#8FA3BD}
+    .value{font-size:25px;font-weight:700}
+    .panel{fill:#10172B;stroke:#253653;stroke-width:1}
+    .glow{filter:drop-shadow(0 0 7px #00D9FF66)}
+    @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+    @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    @media(prefers-color-scheme:light){.panel{fill:#F4F7FF;stroke:#C9D5E8}text{fill:#10172B}.muted,.label{fill:#52647D}}
+  </style><rect width="100%" height="100%" rx="18" class="panel"/>
+  <text x="28" y="34" class="label">07 / PUBLIC REPOSITORIES</text>
+  <a href="https://github.com/Sim1700/SpaceTrader"><g transform="translate(28,58)"><rect width="416" height="76" rx="11" fill="#00D9FF" fill-opacity=".07" stroke="#00D9FF" stroke-opacity=".45"/><circle cx="20" cy="22" r="4" fill="#00D9FF"/><text x="34" y="27" font-size="15" font-weight="700">SpaceTrader</text><text x="18" y="53" font-size="10" class="muted">CSS · 0 stars</text><text x="395" y="52" text-anchor="end" font-size="10" class="cyan">OPEN ↗</text></g></a><a href="https://github.com/Sim1700/Szyfrowanie"><g transform="translate(470,58)"><rect width="416" height="76" rx="11" fill="#8B5CFF" fill-opacity=".07" stroke="#8B5CFF" stroke-opacity=".45"/><circle cx="20" cy="22" r="4" fill="#8B5CFF"/><text x="34" y="27" font-size="15" font-weight="700">Szyfrowanie</text><text x="18" y="53" font-size="10" class="muted">JavaScript · 0 stars</text><text x="395" y="52" text-anchor="end" font-size="10" class="cyan">OPEN ↗</text></g></a><a href="https://github.com/Sim1700/Uciekajacy-Kwadrat"><g transform="translate(28,152)"><rect width="416" height="76" rx="11" fill="#B6FF4A" fill-opacity=".07" stroke="#B6FF4A" stroke-opacity=".45"/><circle cx="20" cy="22" r="4" fill="#B6FF4A"/><text x="34" y="27" font-size="15" font-weight="700">Uciekajacy-Kwadrat</text><text x="18" y="53" font-size="10" class="muted">JavaScript · 0 stars</text><text x="395" y="52" text-anchor="end" font-size="10" class="cyan">OPEN ↗</text></g></a><a href="https://github.com/Sim1700/Kalkulator"><g transform="translate(470,152)"><rect width="416" height="76" rx="11" fill="#00D9FF" fill-opacity=".07" stroke="#00D9FF" stroke-opacity=".45"/><circle cx="20" cy="22" r="4" fill="#00D9FF"/><text x="34" y="27" font-size="15" font-weight="700">Kalkulator</text><text x="18" y="53" font-size="10" class="muted">HTML · 0 stars</text><text x="395" y="52" text-anchor="end" font-size="10" class="cyan">OPEN ↗</text></g></a>
+  <text x="890" y="244" text-anchor="end" font-size="9" class="muted">AUTO-DISCOVERED FROM GITHUB · CLICK A CARD TO OPEN</text>
+</svg>

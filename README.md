@@ -18,4 +18,8 @@
 
 <p align="center"><img src="profile/cards/links.svg" alt="Links" width="100%"></p>
 
+<p align="center"><img src="profile/cards/repositories.svg" alt="Public repositories" width="100%"></p>
+
+<p align="center"><img src="profile/cards/terminal.svg" alt="Terminal" width="100%"></p>
+
 <p align="center"><img src="profile/cards/footer.svg" alt="End of transmission" width="100%"></p>
