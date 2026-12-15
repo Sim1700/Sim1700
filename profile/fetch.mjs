@@ -29,6 +29,21 @@ const [user, repos, events] = await Promise.all([
 ]);
 
 const ownedRepos = repos.filter(repo => !repo.fork && !repo.archived);
+const commitLists = await Promise.all(ownedRepos.map(async repo => {
+  try {
+    const commits = await github(`repos/${username}/${repo.name}/commits?author=${username}&per_page=100`);
+    return commits.map(commit => ({
+      type: "PushEvent",
+      repo: repo.full_name,
+      created_at: commit.commit?.author?.date ?? commit.commit?.committer?.date ?? null,
+      public: true
+    })).filter(commit => commit.created_at);
+  } catch (error) {
+    console.warn(`Skipping commits for ${repo.name}: ${error.message}`);
+    return [];
+  }
+}));
+const commitActivity = commitLists.flat();
 const languageTotals = new Map();
 for (const repo of ownedRepos) {
   if (!repo.languages_url) continue;
@@ -67,12 +82,19 @@ const data = {
     forks: ownedRepos.reduce((sum, repo) => sum + repo.forks_count, 0)
   },
   languages,
-  activity: events.map(event => ({
+  activity: [...events.map(event => ({
     type: event.type,
     repo: event.repo?.name ?? null,
     createdAt: event.created_at,
     public: event.public
-  })),
+  })), ...commitActivity.map(event => ({
+    type: event.type,
+    repo: event.repo,
+    createdAt: event.created_at,
+    public: true
+  }))].filter((event, index, all) =>
+    all.findIndex(item => item.repo === event.repo && item.createdAt === event.createdAt) === index
+  ),
   repositories: ownedRepos
     .sort((a, b) => new Date(b.pushed_at ?? b.updated_at) - new Date(a.pushed_at ?? a.updated_at))
     .slice(0, 8)
