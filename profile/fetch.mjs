@@ -52,7 +52,7 @@ const data = {
     login: user.login,
     name: user.name ?? config.displayName,
     bio: user.bio ?? config.tagline,
-    location: user.location ?? config.location,
+    location: config.location ?? user.location ?? null,
     avatarUrl: user.avatar_url,
     htmlUrl: user.html_url,
     publicRepos: user.public_repos ?? ownedRepos.length,
