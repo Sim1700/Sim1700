@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T19:41:39.009Z",
+  "fetchedAt": "2026-12-15T19:42:08.366Z",
   "user": {
     "login": "Sim1700",
     "name": "Szymon Linek",
@@ -39,7 +39,260 @@
       "bytes": 693
     }
   ],
-  "activity": [],
+  "activity": [
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Sim1700",
+      "createdAt": "2026-12-15T19:41:59Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Sim1700",
+      "createdAt": "2026-12-15T19:41:48Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Sim1700",
+      "createdAt": "2026-12-15T19:41:29Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Sim1700",
+      "createdAt": "2026-12-15T19:41:07Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Sim1700",
+      "createdAt": "2026-12-15T19:40:58Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Sim1700",
+      "createdAt": "2026-12-15T19:40:45Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Sim1700",
+      "createdAt": "2026-12-15T19:39:08Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Sim1700",
+      "createdAt": "2026-12-15T19:39:06Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Sim1700",
+      "createdAt": "2026-12-15T19:38:23Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Sim1700",
+      "createdAt": "2026-12-15T19:38:21Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Sim1700",
+      "createdAt": "2026-12-15T19:38:19Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Sim1700",
+      "createdAt": "2026-12-15T19:38:16Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Sim1700",
+      "createdAt": "2026-12-15T19:38:14Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Sim1700",
+      "createdAt": "2026-12-15T19:32:17Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/SpaceTrader",
+      "createdAt": "2026-07-10T15:57:21Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/SpaceTrader",
+      "createdAt": "2026-07-10T13:55:05Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/SpaceTrader",
+      "createdAt": "2026-07-10T13:54:17Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/SpaceTrader",
+      "createdAt": "2026-07-10T13:22:46Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/SpaceTrader",
+      "createdAt": "2026-07-10T13:17:07Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/SpaceTrader",
+      "createdAt": "2026-07-10T13:16:57Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/SpaceTrader",
+      "createdAt": "2026-07-10T13:02:21Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/SpaceTrader",
+      "createdAt": "2026-07-10T13:01:22Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/SpaceTrader",
+      "createdAt": "2026-07-10T12:59:51Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/SpaceTrader",
+      "createdAt": "2026-07-10T12:29:45Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/SpaceTrader",
+      "createdAt": "2026-07-10T12:25:32Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/SpaceTrader",
+      "createdAt": "2026-07-10T12:18:36Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Szyfrowanie",
+      "createdAt": "2026-07-10T15:45:17Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Szyfrowanie",
+      "createdAt": "2026-07-10T15:44:16Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Uciekajacy-Kwadrat",
+      "createdAt": "2026-07-10T15:37:57Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Uciekajacy-Kwadrat",
+      "createdAt": "2026-07-10T15:37:33Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Uciekajacy-Kwadrat",
+      "createdAt": "2026-07-10T15:34:45Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Kalkulator",
+      "createdAt": "2026-07-10T15:30:10Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Kalkulator",
+      "createdAt": "2026-07-10T15:25:09Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Kalkulator",
+      "createdAt": "2026-07-10T15:23:32Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Gra",
+      "createdAt": "2026-06-25T15:18:51Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Gra",
+      "createdAt": "2026-06-25T15:10:16Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Gra",
+      "createdAt": "2026-06-25T12:43:57Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Gra",
+      "createdAt": "2026-06-25T12:30:32Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Gra",
+      "createdAt": "2026-06-25T12:25:46Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/Gra",
+      "createdAt": "2026-06-25T12:15:52Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/4WheelDeal",
+      "createdAt": "2026-06-23T14:56:54Z",
+      "public": true
+    },
+    {
+      "type": "PushEvent",
+      "repo": "Sim1700/4WheelDeal",
+      "createdAt": "2026-06-23T14:53:14Z",
+      "public": true
+    }
+  ],
   "repositories": [
     {
       "name": "Sim1700",
@@ -47,7 +300,7 @@
       "url": "https://github.com/Sim1700/Sim1700",
       "language": "JavaScript",
       "stars": 0,
-      "updatedAt": "2026-12-15T19:41:29Z"
+      "updatedAt": "2026-12-15T19:41:59Z"
     },
     {
       "name": "SpaceTrader",
