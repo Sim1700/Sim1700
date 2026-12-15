@@ -28,7 +28,41 @@ const [user, repos, events] = await Promise.all([
   github(`users/${username}/events?per_page=100`)
 ]);
 
-const ownedRepos = repos.filter(repo => !repo.fork && !repo.archived);
+
+async function githubGraphQL(query, variables = {}) {
+  if (!token) throw new Error("GITHUB_TOKEN is required for contribution data.");
+  const response = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ query, variables })
+  });
+  const result = await response.json();
+  if (!response.ok || result.errors?.length) throw new Error(result.errors?.map(error => error.message).join("; ") || `GraphQL HTTP ${response.status}`);
+  return result.data;
+}
+const contributionEnd = new Date();
+const contributionStart = new Date(contributionEnd);
+contributionStart.setUTCDate(contributionStart.getUTCDate() - 364);
+let contributionCalendar = null;
+try {
+  const contributionData = await githubGraphQL(`
+    query ProfileContributions($login: String!, $from: DateTime!, $to: DateTime!) {
+      user(login: $login) {
+        contributionsCollection(from: $from, to: $to) {
+          contributionCalendar {
+            totalContributions
+            weeks { contributionDays { date contributionCount color weekday } }
+          }
+        }
+      }
+    }
+  `, { login: username, from: contributionStart.toISOString(), to: contributionEnd.toISOString() });
+  contributionCalendar = contributionData.user?.contributionsCollection?.contributionCalendar ?? null;
+  console.log(`Fetched contribution calendar: ${contributionCalendar?.totalContributions ?? 0} contributions in the last year.`);
+} catch (error) {
+  console.warn(`Contribution calendar unavailable: ${error.message}`);
+}
+\nconst ownedRepos = repos.filter(repo => !repo.fork && !repo.archived);
 const commitLists = await Promise.all(ownedRepos.map(async repo => {
   try {
     const commits = await github(`repos/${username}/${repo.name}/commits?author=${username}&per_page=100`);
@@ -81,7 +115,7 @@ const data = {
     stars: ownedRepos.reduce((sum, repo) => sum + repo.stargazers_count, 0),
     forks: ownedRepos.reduce((sum, repo) => sum + repo.forks_count, 0)
   },
-  languages,
+  languages,\n  contributions: contributionCalendar,
   activity: [...events.map(event => ({
     type: event.type,
     repo: event.repo?.name ?? null,
