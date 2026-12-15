@@ -1,10 +1,10 @@
 {
-  "fetchedAt": "2026-12-15T19:38:46.953Z",
+  "fetchedAt": "2026-12-15T19:39:27.312Z",
   "user": {
     "login": "Sim1700",
     "name": "Szymon Linek",
     "bio": "Building useful things. Breaking them. Making them better.",
-    "location": "Warsaw",
+    "location": "Warsaw, Poland",
     "avatarUrl": "https://avatars.githubusercontent.com/u/212732445?v=4",
     "htmlUrl": "https://github.com/Sim1700",
     "publicRepos": 7,
@@ -46,7 +46,7 @@
       "url": "https://github.com/Sim1700/Sim1700",
       "language": "JavaScript",
       "stars": 0,
-      "updatedAt": "2026-12-15T19:38:23Z"
+      "updatedAt": "2026-12-15T19:39:08Z"
     },
     {
       "name": "SpaceTrader",
