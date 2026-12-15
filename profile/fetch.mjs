@@ -51,6 +51,10 @@ try {
         contributionsCollection(from: $from, to: $to) {
           contributionCalendar {
             totalContributions
+            totalCommitContributions
+            totalIssueContributions
+            totalPullRequestContributions
+            totalPullRequestReviewContributions
             weeks { contributionDays { date contributionCount color weekday } }
           }
         }
