@@ -13,5 +13,5 @@
   </style><rect width="100%" height="100%" rx="18" class="panel"/>
   <text x="28" y="34" class="label">END OF TRANSMISSION</text>
   <text x="28" y="62" font-size="13"><tspan class="cyan">const</tspan> next = "something interesting"; <tspan class="lime">// always shipping</tspan></text>
-  <text x="890" y="58" text-anchor="end" font-size="11" class="muted">SIM1700 · 2026</text>
+  <text x="890" y="58" text-anchor="end" font-size="11" class="muted">SIM1700 · 2027</text>
 </svg>
